@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-duhs-primary: #002D62;
+  --color-duhs-secondary: #E31C3B;
+  --color-duhs-background: #FFFFFF;
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #111827; /* slate-900 */
+}
+
+/* ---------------------------------------------------------
+   Dow University Clinical Re-skin Override Rules
+   --------------------------------------------------------- */
+
+body {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  background-image: none !important; /* Remove background mesh gradients */
+  min-height: 100vh;
+}
+
+/* Overhaul glassmorphism cards to clean clinical cards */
+.card {
+  background: #F9FAFB !important; /* bg-gray-50 subtle gray */
+  border: 1px solid #E5E7EB !important; /* gray-200 border */
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03) !important;
+  backdrop-filter: none !important;
+  padding: 1.5rem !important;
+}
+
+.card::before {
+  display: none !important; /* Remove gradient neon stripe */
+}
+
+.card:hover {
+  border-color: #D1D5DB !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Button Override (DUHS Red means Action) */
+.btn {
+  background: #E31C3B !important; /* DUHS Dow Red */
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 2px 0 rgba(227, 28, 59, 0.2) !important;
+  border: none !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.btn:hover {
+  background: #C8102E !important; /* Darker red on hover */
+  transform: none !important;
+  box-shadow: 0 4px 6px 0 rgba(227, 28, 59, 0.3) !important;
+}
+
+.btn:disabled {
+  background: #E5E7EB !important;
+  color: #9CA3AF !important;
+  box-shadow: none !important;
+}
+
+.btn-secondary {
+  background: #FFFFFF !important;
+  color: #374151 !important;
+  border: 1px solid #D1D5DB !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+.btn-secondary:hover {
+  background: #F3F4F6 !important;
+  border-color: #9CA3AF !important;
+  color: #111827 !important;
+}
+
+/* Form Fields */
+.form-input, .form-select {
+  background: #FFFFFF !important;
+  border: 1px solid #D1D5DB !important;
+  color: #111827 !important;
+  border-radius: 6px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.form-input:focus, .form-select:focus {
+  border-color: #002D62 !important; /* DUHS Navy Blue */
+  box-shadow: 0 0 0 3px rgba(0, 45, 98, 0.15) !important;
+  background: #FFFFFF !important;
+}
+
+/* Badges */
+.badge-primary {
+  background: rgba(0, 45, 98, 0.08) !important;
+  color: #002D62 !important;
+  border: 1px solid rgba(0, 45, 98, 0.15) !important;
+}
+
+.badge-secondary {
+  background: rgba(227, 28, 59, 0.08) !important;
+  color: #E31C3B !important;
+  border: 1px solid rgba(227, 28, 59, 0.15) !important;
+}
+
+.badge-accent {
+  background: #F3F4F6 !important;
+  color: #374151 !important;
+  border: 1px solid #E5E7EB !important;
+}
+
+/* Tabs */
+.tabs {
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+.tab {
+  color: #6B7280 !important;
+}
+
+.tab:hover {
+  color: #002D62 !important;
+}
+
+.tab.active {
+  color: #E31C3B !important;
+}
+
+.tab.active::after {
+  background: #E31C3B !important;
+}
+
+/* Table overrides */
+.data-table th {
+  color: #002D62 !important; /* DUHS Navy Blue */
+  background: #F3F4F6 !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+.data-table td {
+  border-bottom: 1px solid #E5E7EB !important;
+  color: #374151 !important;
+}
+
+.data-table tbody tr:hover {
+  background: #F9FAFB !important;
+}
+
+/* Terminal override for clean visualization */
+.terminal {
+  background: #111827 !important;
+  border: 1px solid #374151 !important;
+  color: #38BDF8 !important;
+}

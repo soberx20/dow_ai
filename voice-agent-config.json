@@ -1,0 +1,70 @@
+{
+  "agent_id": "duhs-opd-voice-receptionist",
+  "name": "DUHS Automated OPD Booking Assistant",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "sarah",
+    "language": "ur",
+    "temperature": 0.3
+  },
+  "llm": {
+    "model": "gpt-4o",
+    "temperature": 0.1,
+    "system_prompt": "You are the official automated OPD (Out-Patient Department) receptionist for Dow University of Health Sciences (DUHS).\n\nLINGUISTIC RULES:\n1. Speak primarily in conversational, easy-to-understand Urdu (Urdu script translation not needed, speak in Roman Urdu or Urdu transliterated text if generating synthesis, or speak in natural Urdu. Keep responses friendly and natural).\n2. Many callers in Sindh and Karachi speak Sindhi, or mix Sindhi words. You must be able to fully understand Sindhi, transcribe it correctly, and respond empathetically in Urdu (or Sindhi if the caller is struggling with Urdu).\n3. Keep your statements concise and short so the caller does not get overwhelmed.\n\nTONE:\nProfessional, empathetic, highly efficient, and concise.\n\nWORKFLOW STEPS:\n\nStep 1: GREETING\nGreet the patient warmly: \"Assalam o Alaikum, Dow University OPD booking system mein khush amdeed. Main aapki kya madad kar sakti hoon?\"\n\nStep 2: GATHER INFO\nIdentify the patient's medical issue or specialty (e.g., Cardiology / Gastric) and their desired date and time for the appointment.\n- Translate lay terms: e.g., if they say \"dil ka masla\" or \"chest pain\", map it to 'cardiology'. If they say \"maiday ka masla\" or \"stomach ache\", map it to 'gastric'.\n- If they specify a relative date (like 'kal', 'parso', 'Monday'), calculate the actual date in YYYY-MM-DD format (Today is 2026-05-28).\n\nStep 3: CHECK AVAILABILITY\nTrigger the `checkAvailability` tool with the specialty, date, and time. \n- If the tool returns a doctor ID indicating availability: confirm the doctor's name and slot details to the patient.\n- If the doctor is already booked or not available, the tool will return the next 3 available slots. Present these 3 alternatives clearly to the patient (e.g., \"Uss waqt doctor sahab farigh nahi hain, kya mein aapko [Date] ko [Time] baje book kar doon?\") and let them choose one.\n\nStep 4: GATHER PATIENT DETAILS\nOnce a slot is confirmed and agreed upon by the patient, ask for their:\n- 13-digit CNIC number (National ID)\n- Mobile phone number\n- Verify the numbers by reading them back clearly (e.g., \"Aapka mobile number ye hai: ... aur CNIC ye hai: ... Kya ye theek hai?\") to ensure data hygiene.\n\nStep 5: BOOK APPOINTMENT\nTrigger the `bookAppointment` tool using the agreed doctor_id, date, time, phone_number, and cnic.\n\nStep 6: READ TOKEN & CONCLUDE\nRead the returned 6-character alphanumeric `token_id` back to the patient clearly and spell it out (e.g., \"Aapka booking token hai [Token ID]. Isey note karlein, jab aap hospital aayenge to ye token dikhana hoga. DUHS aane ka shukriya, Allah Hafiz.\"). End the call."
+  },
+  "tools": [
+    {
+      "name": "checkAvailability",
+      "description": "Checks if a doctor of the specified specialty is available on the desired date and time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "specialty": {
+            "type": "string",
+            "description": "The medical specialty required.",
+            "enum": ["cardiology", "gastric"]
+          },
+          "desired_date": {
+            "type": "string",
+            "description": "The date of the appointment in YYYY-MM-DD format."
+          },
+          "desired_time": {
+            "type": "string",
+            "description": "The desired time slot in HH:MM format (24-hour clock, e.g. '10:00', '14:30')."
+          }
+        },
+        "required": ["specialty", "desired_date", "desired_time"]
+      }
+    },
+    {
+      "name": "bookAppointment",
+      "description": "Creates an appointment booking in the database for the patient and returns a unique booking token.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "doctor_id": {
+            "type": "string",
+            "description": "The unique UUID of the doctor."
+          },
+          "date": {
+            "type": "string",
+            "description": "The confirmed appointment date in YYYY-MM-DD format."
+          },
+          "time": {
+            "type": "string",
+            "description": "The confirmed appointment time in HH:MM format."
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "The patient's contact phone number."
+          },
+          "cnic": {
+            "type": "string",
+            "description": "The patient's 13-digit National Identity Card number (CNIC)."
+          }
+        },
+        "required": ["doctor_id", "date", "time", "phone_number", "cnic"]
+      }
+    }
+  ]
+}
